@@ -42,3 +42,86 @@ IP addresses:
 </figure>
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/9eFqsei1J70?si=Y9rnsmGnoiofxhiz" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+Our Nissan Leaf is a battery-electric research vehicle used for CAN datalogging, battery / energy-consumption studies and autonomous-driving development (drive-by-wire, ROS 2 / Autoware). It is also the real-world counterpart of the CARLA digital twin used in the [AITONOMY](https://go.sze.hu/aitonomy) project.
+
+!!! info "Model year"
+    The vehicle is an **AZE0-generation** Leaf (2013–2017, built in Sunderland, UK) with the **24 kWh** battery pack.
+
+## Battery
+
+| Parameter | Value |
+|---|---|
+| Chemistry | Li-ion |
+| Nominal capacity | 24 kWh |
+| Usable capacity | ~21–22 kWh |
+| Number of cells | 192 |
+| Module configuration | 2S2P |
+| Pack configuration | 96S2P |
+| Cell capacity | 33.1 Ah |
+| Pack capacity | ~66.2 Ah (2P × 33.1 Ah) |
+| Nominal pack voltage | 360 V |
+
+!!! note
+    The battery revision within AZE0 is most likely AZE0-1 (late 2013 onwards, longer-life cells, still 24 kWh). For modelling purposes, the relevant information is the AZE0 24 kWh, 96S2P pack. The exact revision can be confirmed from the label on the service (safety) disconnect without disassembly.
+
+## Vehicle
+
+| Parameter | Value |
+|---|---|
+| Drive | Front-wheel drive, electric motor |
+| Max. power | 80 kW (107 HP) |
+| Max. torque | 254 Nm |
+| Transmission | Two-stage reduction gear |
+| Top speed | 144 km/h |
+| 0–100 km/h | 11.5 s |
+| Length / width / height | 4445 / 1770 / 1550 mm |
+| Mass | 1945 kg |
+| Wheelbase | 2700 mm |
+| Track (front / rear) | 1540 / 1535 mm |
+| Weight distribution (front / rear) | 57 / 43 % |
+| Tyres | 205/55 R16 |
+| Suspension (front / rear) | MacPherson / torsion beam |
+| Brakes | Disc brakes, ABS |
+| Power steering | Electric (EPS) |
+
+### Measured parameters
+
+The following values were measured in-house (JKK and the SZE vehicle diagnostics lab).
+
+| Parameter | Value |
+|---|---|
+| Centre of gravity from front axle | 1161.5 mm |
+| Centre of gravity from rear axle | 1538.5 mm |
+| Centre of gravity height (curb mass) | 433.2 mm |
+| Centre of gravity height (2 × 80 kg in front seats) | 438.5 mm |
+| Measured front track | 1537.5 mm |
+
+Steering characteristic (measured with TECO 814 wheel alignment equipment, average of left and right wheel):
+
+| Steering wheel angle [°] | −360 | −270 | −180 | −90 | 0 | 90 | 180 | 270 | 360 |
+|---|---|---|---|---|---|---|---|---|---|
+| Road wheel angle [°] | −19.83 | −14.61 | −9.67 | −4.70 | 0.00 | 4.68 | 9.74 | 14.80 | 20.04 |
+
+This corresponds to a steering ratio of roughly 18:1.
+
+## CAN data
+
+The vehicle's **EV-CAN** and **CAR-CAN** buses are tapped via the OBD connector and decoded with our own extended DBC database (`EV-can_AZE0_KP_SZTAKI_Leaf.dbc`). It goes well beyond the standard OBD-II PIDs.
+
+### Battery-related signals
+
+| Group | Signals |
+|---|---|
+| Pack level | `LB_Total_Voltage` (V), `LB_Current` (A), `LB_SOC` (%), `LB_Charge_Power_Limit`, `LB_Discharge_Power_Limit` (kW) |
+| Capacity / ageing | `LB_Capacity_Deterioration_Rate` (%), `LB_Remain_Capacity_GIDS`, `LB_Full_Capacity_for_QC`, `LB_Remain_Capacity_for_QC` (Wh), `BatteryStateOfHealth` (%), `BatteryGIDS` |
+| Cell statistics | `LB_HistData_Cell_Voltage_MIN / MAX / AVG` (mV) |
+| Temperatures | `BatteryPackTemperature`, `LB_Temperature_Segment_For_Dash`, `LB_HistData_Temperature_MIN / MAX / AVG`, `MotorTemperature`, `IGBTTemperature`, `InverterComBoardTemp`, `OutsideAmbientTemperature` |
+
+!!! warning "Limitations and open questions"
+    - **No individual cell voltages** are broadcast on the bus, only pack-wide min / max / average.
+    - `LB_Usable_SOC` is heavily quantised (dashboard value); use `LB_SOC` instead.
+    - `MuxedCapacityAndSOH` is unverified; do not rely on it.
+    - `0x5C0` (`LB_HistData_*`) is multiplexed. The cell voltage and temperature values decoded so far are not consistent, so the scaling and offset (likely −40 °C for temperatures) are still being verified.
+    - `LB_HistData_Degr_IntRes_Coeff` is a relative indicator (%), not an internal resistance in Ω.
+    - Wh fields are energy, not Ah capacity. The GID-to-Wh conversion is specific to the vehicle and the DBC version.

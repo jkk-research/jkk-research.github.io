@@ -14,7 +14,7 @@
 # Nissan Leaf
 **Sensors**: 2x Ouster OS1-64 LIDAR, 2x Velodyne VLP16 LIDAR, SICK LMS111 LIDAR, Stereolabs Zed / Zed2
 
-**Model**: 2016 Nissan Leaf, 30 kWh battery
+**Model**: 2016 Nissan Leaf, 24 kWh battery
 
 **JKK-wiki link**: [Nissan Leaf](/wiki/latest/sensorset-nissan/)
 

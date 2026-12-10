@@ -35,3 +35,38 @@ Vehicle: Lexus rx450h
 
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/FmAkOa9vDyY?si=1MDCRIBAIX-M5OMR" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+## Measured mass and centre of gravity
+ 
+The wheel loads were measured on wheel scales with the vehicle in its research configuration, sensors included. All other values below are calculated from these wheel loads.
+ 
+![Lexus RX450h centre of gravity](lexus_rx450h_cog.png)
+ 
+### Wheel loads
+ 
+| Wheel | Left | Right |
+|---|---|---|
+| Front | 620 kg | 619 kg |
+| Rear | 512 kg | 474 kg |
+ 
+### Derived parameters
+ 
+| Parameter | Value |
+|---|---|
+| Total mass | 2225 kg |
+| Front axle load | 1239 kg (55.7 %) |
+| Rear axle load | 986 kg (44.3 %) |
+| Left / right side load | 1132 kg / 1093 kg (50.9 % / 49.1 %) |
+| Wheelbase | 2789.0 mm |
+| Track width | 1636.0 mm |
+| CoG distance from front axle (*l<sub>f</sub>*) | 1235.9 mm |
+| CoG distance from rear axle (*l<sub>r</sub>*) | 1553.1 mm |
+| CoG lateral position from right wheels | 832.3 mm (≈ 14 mm left of the centreline) |
+| CoG height above ground | 716.3 mm |
+ 
+!!! note
+    *l<sub>f</sub>* and *l<sub>r</sub>* are the values to use in single-track (bicycle) models and in the Autoware `vehicle_info` / controller parameters.
+
+## Video
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/y674pP_cA4I?si=GraHiJz4wQ0xcFpL" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>

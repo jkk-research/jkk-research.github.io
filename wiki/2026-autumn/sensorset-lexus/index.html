@@ -781,6 +781,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Sensors">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sensor-interfaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Sensor interfaces
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2635,6 +2652,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Sensors">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sensor-interfaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Sensor interfaces
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2745,7 +2779,7 @@
 </tr>
 <tr>
 <td>LIDAR</td>
-<td>Ouster OS1-32</td>
+<td>Ouster OS0-32</td>
 <td>2</td>
 <td><a href="https://github.com/ouster-lidar/ouster-ros">ouster-ros</a></td>
 </tr>
@@ -2790,6 +2824,73 @@
 <td>Microstrain LORD IMU</td>
 <td>1</td>
 <td><a href="https://github.com/LORD-MicroStrain/microstrain_inertial">microstrain_inertial</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="sensor-interfaces">Sensor interfaces<a class="headerlink" href="#sensor-interfaces" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>IP address</th>
+<th>Sensor</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>192.168.10.12</code></td>
+<td>NovAtel PwrPak7</td>
+<td>GNSS/INS, RTK</td>
+</tr>
+<tr>
+<td><code>192.168.10.20</code></td>
+<td>Ouster OS2-64</td>
+<td>LiDAR, centre (roof)</td>
+</tr>
+<tr>
+<td><code>192.168.10.21</code></td>
+<td>Ouster OS0-32</td>
+<td>LiDAR, right</td>
+</tr>
+<tr>
+<td><code>192.168.10.23</code></td>
+<td>Ouster OS0-32</td>
+<td>LiDAR, left</td>
+</tr>
+<tr>
+<td><code>192.168.10.26</code></td>
+<td>comma 4</td>
+<td>openpilot device (ROS 2 bridge)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Sensor</th>
+<th>Interface</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Luminar Iris LiDAR</td>
+<td>Ethernet, VLAN 11 (192.168.11.151)</td>
+</tr>
+<tr>
+<td>Stereolabs ZED 2i stereo camera</td>
+<td>USB</td>
+</tr>
+<tr>
+<td>2× Tier IV C2 camera</td>
+<td>USB</td>
+</tr>
+<tr>
+<td>MicroStrain IMU</td>
+<td>USB</td>
+</tr>
+<tr>
+<td>5× Bosch radar</td>
+<td>CAN-FD</td>
 </tr>
 </tbody>
 </table>

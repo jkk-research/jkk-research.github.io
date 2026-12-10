@@ -794,6 +794,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#measured-mass-and-centre-of-gravity" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Measured mass and centre of gravity
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Measured mass and centre of gravity">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#wheel-loads" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Wheel loads
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#derived-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Derived parameters
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#video" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Video
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2598,6 +2648,56 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#measured-mass-and-centre-of-gravity" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Measured mass and centre of gravity
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Measured mass and centre of gravity">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#wheel-loads" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Wheel loads
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#derived-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Derived parameters
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#video" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Video
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2699,6 +2799,89 @@
 </ul>
 <p><img alt="svg" src="../img/Lexus_autonomous_fov2.svg" /></p>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/FmAkOa9vDyY?si=1MDCRIBAIX-M5OMR" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+<h2 id="measured-mass-and-centre-of-gravity">Measured mass and centre of gravity<a class="headerlink" href="#measured-mass-and-centre-of-gravity" title="Permanent link">&para;</a></h2>
+<p>The wheel loads were measured on wheel scales with the vehicle in its research configuration, sensors included. All other values below are calculated from these wheel loads.</p>
+<p><img alt="Lexus RX450h centre of gravity" src="../lexus_rx450h_cog.png" /></p>
+<h3 id="wheel-loads">Wheel loads<a class="headerlink" href="#wheel-loads" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Wheel</th>
+<th>Left</th>
+<th>Right</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Front</td>
+<td>620 kg</td>
+<td>619 kg</td>
+</tr>
+<tr>
+<td>Rear</td>
+<td>512 kg</td>
+<td>474 kg</td>
+</tr>
+</tbody>
+</table>
+<h3 id="derived-parameters">Derived parameters<a class="headerlink" href="#derived-parameters" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total mass</td>
+<td>2225 kg</td>
+</tr>
+<tr>
+<td>Front axle load</td>
+<td>1239 kg (55.7 %)</td>
+</tr>
+<tr>
+<td>Rear axle load</td>
+<td>986 kg (44.3 %)</td>
+</tr>
+<tr>
+<td>Left / right side load</td>
+<td>1132 kg / 1093 kg (50.9 % / 49.1 %)</td>
+</tr>
+<tr>
+<td>Wheelbase</td>
+<td>2789.0 mm</td>
+</tr>
+<tr>
+<td>Track width</td>
+<td>1636.0 mm</td>
+</tr>
+<tr>
+<td>CoG distance from front axle (<em>l<sub>f</sub></em>)</td>
+<td>1235.9 mm</td>
+</tr>
+<tr>
+<td>CoG distance from rear axle (<em>l<sub>r</sub></em>)</td>
+<td>1553.1 mm</td>
+</tr>
+<tr>
+<td>CoG lateral position from right wheels</td>
+<td>832.3 mm (≈ 14 mm left of the centreline)</td>
+</tr>
+<tr>
+<td>CoG height above ground</td>
+<td>716.3 mm</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><em>l<sub>f</sub></em> and <em>l<sub>r</sub></em> are the values to use in single-track (bicycle) models and in the Autoware <code>vehicle_info</code> / controller parameters.</p>
+</div>
+<h2 id="video">Video<a class="headerlink" href="#video" title="Permanent link">&para;</a></h2>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/y674pP_cA4I?si=GraHiJz4wQ0xcFpL" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 
 

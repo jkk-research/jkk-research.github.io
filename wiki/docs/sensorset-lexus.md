@@ -40,7 +40,6 @@ Vehicle: Lexus rx450h
  
 The wheel loads were measured on wheel scales with the vehicle in its research configuration, sensors included. All other values below are calculated from these wheel loads.
  
-![Lexus RX450h centre of gravity](lexus_rx450h_cog.png)
  
 ### Wheel loads
  

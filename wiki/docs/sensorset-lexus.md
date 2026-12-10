@@ -17,7 +17,7 @@ Vehicle: Lexus rx450h
 |Type|Name|Pieces| ROS2 driver |
 |---|---|---|---|
 |LIDAR|Ouster OS2-64|1|[ouster-ros](https://github.com/ouster-lidar/ouster-ros)|
-|LIDAR|Ouster OS1-32|2|[ouster-ros](https://github.com/ouster-lidar/ouster-ros)|
+|LIDAR|Ouster OS0-32|2|[ouster-ros](https://github.com/ouster-lidar/ouster-ros)|
 |LIDAR|Luminar Iris|1|[luminar-ros](https://github.com/packwidth/luminar_ros2_driver)|
 |Camera|Stereolabs ZED2i|1|[zed-ros](https://github.com/stereolabs/zed-ros2-wrapper)|
 |Camera| TierIV C2|2|[usb-cam](https://github.com/ros-drivers/usb_cam)|
@@ -26,6 +26,25 @@ Vehicle: Lexus rx450h
 |GPS|Novatel PwrPak7 Dual GNSS Antenna|1| [novatel_oem7_driver](https://github.com/novatel/novatel_oem7_driver) |
 |IMU| Microstrain LORD IMU|1| [microstrain_inertial](https://github.com/LORD-MicroStrain/microstrain_inertial) |
 
+
+### Sensor interfaces
+ 
+| IP address | Sensor | Role |
+|---|---|---|
+| `192.168.10.12` | NovAtel PwrPak7 | GNSS/INS, RTK |
+| `192.168.10.20` | Ouster OS2-64 | LiDAR, centre (roof) |
+| `192.168.10.21` | Ouster OS0-32 | LiDAR, right |
+| `192.168.10.23` | Ouster OS0-32 | LiDAR, left |
+| `192.168.10.26` | comma 4 | openpilot device (ROS 2 bridge) |
+ 
+
+| Sensor | Interface |
+|---|---|
+| Luminar Iris LiDAR | Ethernet, VLAN 11 (192.168.11.151) |
+| Stereolabs ZED 2i stereo camera | USB |
+| 2× Tier IV C2 camera | USB |
+| MicroStrain IMU | USB |
+| 5× Bosch radar | CAN-FD |
 
 ## Dimensions
 

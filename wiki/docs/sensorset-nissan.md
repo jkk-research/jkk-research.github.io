@@ -76,10 +76,11 @@ Our Nissan Leaf is a battery-electric research vehicle used for CAN datalogging,
 | Top speed | 144 km/h |
 | 0–100 km/h | 11.5 s |
 | Length / width / height | 4445 / 1770 / 1550 mm |
-| Mass | 1945 kg |
+| Mass (measured) | 1596.5 kg |
 | Wheelbase | 2700 mm |
 | Track (front / rear) | 1540 / 1535 mm |
-| Weight distribution (front / rear) | 57 / 43 % |
+| Weight distribution (front / rear) | 55.2 / 44.8 % |
+| Weight distribution (left / right) | 50.5 / 49.5 % |
 | Tyres | 205/55 R16 |
 | Suspension (front / rear) | MacPherson / torsion beam |
 | Brakes | Disc brakes, ABS |
@@ -87,14 +88,19 @@ Our Nissan Leaf is a battery-electric research vehicle used for CAN datalogging,
 
 ### Measured parameters
 
-The following values were measured in-house (JKK and the SZE vehicle diagnostics lab).
+The following values were measured in-house (JKK and the SZE vehicle diagnostics lab). Wheel loads were measured with Intercomp wireless scales.
 
 | Parameter | Value |
 |---|---|
-| Centre of gravity from front axle | 1161.5 mm |
-| Centre of gravity from rear axle | 1538.5 mm |
-| Centre of gravity height (curb mass) | 433.2 mm |
-| Centre of gravity height (2 × 80 kg in front seats) | 438.5 mm |
+| Total mass | 1596.5 kg (incl. driver and equipment) |
+| Wheel loads (left front / right front) | 463.0 / 417.5 kg |
+| Wheel loads (left rear / right rear) | 343.0 / 373.0 kg |
+| Axle loads (front / rear) | 880.5 / 716.0 kg (55.2 / 44.8 %) |
+| Cross weight (RF + LR) | 47.6 % |
+| Centre of gravity from front axle | 1210.9 mm (from axle loads) |
+| Centre of gravity from rear axle | 1489.1 mm (from axle loads) |
+| Centre of gravity height (curb mass) | 433.2 mm (before rebuild, to be re-measured) |
+| Centre of gravity height (2 × 80 kg in front seats) | 438.5 mm (before rebuild, to be re-measured) |
 | Measured front track | 1537.5 mm |
 
 Steering characteristic (measured with TECO 814 wheel alignment equipment, average of left and right wheel):
